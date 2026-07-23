@@ -1,14 +1,18 @@
-# Notebook Execution Order
+# Fabric Notebook Blueprint
 
-Use these notebook sources as the blueprint for the Fabric notebooks in the POC:
+This folder contains source-blueprint notebooks that can be copied into Fabric notebooks.
 
-1. `nb_ingest_bronze.py`
-2. `nb_transform_silver.py`
-3. `nb_quality_checks.py`
-4. `nb_publish_gold.py`
-5. `nb_demo_queries.py`
+The goal is to make the execution logic explicit, readable, and easy to port.
 
-The intended flow is:
+## Blueprints
 
-`raw sample data -> bronze -> silver -> quality checks -> gold -> demo`
+- `nb_ingest_bronze.py`
+- `nb_transform_silver.py`
+- `nb_quality_checks.py`
+- `nb_publish_gold.py`
+- `nb_demo_queries.py`
+
+## Notes
+
+Each blueprint is intentionally compact and focused on one stage of the flow.
 

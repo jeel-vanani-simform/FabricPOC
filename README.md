@@ -27,6 +27,9 @@ The design uses a **support ticket operations** theme because it produces clear 
 
 - `docs/adr/0001-smart-operations-hub.md`
 - `docs/architecture.md`
+- `docs/demo-script.md`
+- `docs/deployment.md`
+- `docs/implementation-plan.md`
 - `fabric/artifacts.md`
 - `fabric/`
 - `.github/workflows/fabric-refresh.yml`
@@ -39,5 +42,3 @@ Create the Fabric items in the target workspace:
 - lakehouse: `lh_smart_operations_hub`
 - notebooks: `nb_ingest_bronze`, `nb_transform_silver`, `nb_publish_gold`, `nb_quality_checks`, `nb_demo_queries`
 - pipeline: `pl_end_to_end_refresh`
-
-
