@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_02_silver",
+    "description": "Risk Mesh Fraud - silver enrichment + feature engineering"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa41c14d-0826-4c5b-bd5b-d916ebe75b7a"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_06_orchestrator",
+    "description": "Risk Mesh Fraud - runs the full pipeline by name (no item IDs needed)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "47ff0fe5-ce7b-42e2-beda-15aa64713f56"
+  }
+}

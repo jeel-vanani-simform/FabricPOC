@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_03_train",
+    "description": "Risk Mesh Fraud - train GBT fraud model, log + register in MLflow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f55168a-c5b7-47d7-a1d2-091fb143867a"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_00_generator",
+    "description": "Risk Mesh Fraud - synthetic transaction generator (writes bronze cold + KQL hot)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e076535b-9301-4548-b121-cf62e9a7124e"
+  }
+}

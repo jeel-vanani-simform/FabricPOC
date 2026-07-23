@@ -1,0 +1,65 @@
+// =====================================================================
+// rm_fraud hot-path setup  (run in the rm_fraud_eh Eventhouse KQL queryset)
+// Creates the real-time landing table, an alert-candidate function, and an
+// update policy that continuously derives alert_candidates for Data Activator.
+// =====================================================================
+
+// 1) Real-time landing table (matches the generator's KQL_TABLE columns)
+.create table raw_transactions (
+    transaction_id: string,
+    customer_id: string,
+    amount: real,
+    currency: string,
+    merchant: string,
+    merchant_category: string,
+    channel: string,
+    event_time: datetime
+)
+
+// 2) Alert-candidate table (fed by the update policy below)
+.create table alert_candidates (
+    transaction_id: string,
+    customer_id: string,
+    amount: real,
+    merchant_category: string,
+    channel: string,
+    event_time: datetime,
+    alert_reason: string,
+    detected_at: datetime
+)
+
+// 3) Function: rule-based real-time screen (sub-second, complements the ML model)
+//    - very large amount, OR high-risk category at a nocturnal hour
+.create-or-alter function rm_fraud_screen() {
+    raw_transactions
+    | extend hour = datetime_part("hour", event_time)
+    | where amount >= 5000.0
+        or (merchant_category in ("gambling", "crypto", "jewelry") and hour between (0 .. 4))
+    | extend alert_reason = case(
+        amount >= 5000.0, "large_amount",
+        "nocturnal_high_risk_category")
+    | project transaction_id, customer_id, amount, merchant_category, channel,
+              event_time, alert_reason, detected_at = now()
+}
+
+// 4) Update policy: every ingest into raw_transactions auto-populates alert_candidates
+.alter table alert_candidates policy update
+```
+[{
+    "IsEnabled": true,
+    "Source": "raw_transactions",
+    "Query": "rm_fraud_screen()",
+    "IsTransactional": false,
+    "PropagateIngestionProperties": false
+}]
+```
+
+// ---------------------------------------------------------------------
+// Data Activator (Reflex) alert  --  one-time, in the portal:
+//   1. Open alert_candidates (KQL queryset) -> "Set alert" / Data Activator.
+//   2. Object stream: alert_candidates ; assign id = transaction_id.
+//   3. Condition: when a new row arrives (count > 0 per 1-min window).
+//   4. Action: Teams / email to the fraud-analytics channel, including
+//      transaction_id, amount, alert_reason.
+// This is the only residual portal click; everything upstream is code.
+// ---------------------------------------------------------------------
