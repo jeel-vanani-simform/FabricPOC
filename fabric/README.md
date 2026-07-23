@@ -19,3 +19,8 @@ Suggested artifact naming convention:
 - `lh_` prefix for lakehouses
 - `nb_` prefix for notebooks
 
+Source files for the POC logic live alongside the documentation:
+
+- `fabric/notebooks/*.py`
+- `fabric/pipeline/pl_end_to_end_refresh.json`
+- `fabric/sample_data/support_tickets.csv`

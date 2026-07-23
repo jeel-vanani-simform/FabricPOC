@@ -1,0 +1,5 @@
+ticket_id,created_at,priority,status,category,channel,assigned_agent_id,resolution_minutes,sla_breached
+T-1001,2026-07-20T08:15:00Z,high,open,billing,email,A-11,,false
+T-1002,2026-07-20T09:30:00Z,medium,closed,login,portal,A-12,45,false
+T-1003,2026-07-21T11:00:00Z,urgent,closed,outage,phone,A-13,120,true
+T-1004,2026-07-22T14:45:00Z,low,in_progress,feature_request,email,A-12,,false
