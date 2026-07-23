@@ -1,0 +1,19 @@
+name: Fabric POC Refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+jobs:
+  refresh-notes:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Record intended Fabric refresh cadence
+        run: |
+          Write-Output "This workflow documents the daily refresh cadence for the Fabric POC."
+          Write-Output "In a live repository, this job would call the Fabric pipeline or release automation."
+
