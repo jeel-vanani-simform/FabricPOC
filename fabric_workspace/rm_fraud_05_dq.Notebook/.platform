@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_05_dq",
+    "description": "Risk Mesh Fraud - data-quality profiling + freshness + anomaly -> rm_obs_lh"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7c53a095-05b6-4202-be1c-68f568c20808"
+  }
+}

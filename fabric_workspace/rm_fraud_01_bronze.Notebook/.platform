@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "rm_fraud_01_bronze",
+    "description": "Risk Mesh Fraud - bronze validation against data contract + quarantine"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fc996b67-7b69-4ddc-abf7-4fd8e5399fa1"
+  }
+}

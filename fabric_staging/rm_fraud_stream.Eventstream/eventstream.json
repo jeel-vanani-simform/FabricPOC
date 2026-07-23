@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "name": "txn_custom_endpoint",
+      "type": "CustomEndpoint",
+      "properties": {},
+      "inputSerialization": {
+        "type": "Json",
+        "properties": { "encoding": "UTF8" }
+      }
+    }
+  ],
+  "streams": [
+    {
+      "name": "txn_stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [ { "name": "txn_custom_endpoint" } ]
+    }
+  ],
+  "destinations": [
+    {
+      "name": "to_bronze_stream",
+      "type": "Lakehouse",
+      "properties": {
+        "workspaceId": "43b0f67c-7504-4496-8660-6f88f8bbaf95",
+        "itemId": "ec400986-05d0-4c98-ab2d-1c5aedc64698",
+        "schema": "",
+        "deltaTable": "bronze_transactions_stream",
+        "minimumRows": 100000,
+        "maximumDurationInSeconds": 120,
+        "inputSerialization": {
+          "type": "Json",
+          "properties": { "encoding": "UTF8" }
+        }
+      },
+      "inputNodes": [ { "name": "txn_stream" } ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.0"
+}
