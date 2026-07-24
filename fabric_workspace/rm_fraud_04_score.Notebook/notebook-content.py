@@ -21,10 +21,12 @@ WORKSPACE_ID = "43b0f67c-7504-4496-8660-6f88f8bbaf95"
 FRAUD_LH_ID  = "ec400986-05d0-4c98-ab2d-1c5aedc64698"
 
 TABLES_BASE = f"abfss://{WORKSPACE_ID}@onelake.dfs.fabric.microsoft.com/{FRAUD_LH_ID}/Tables"
+FILES_BASE  = f"abfss://{WORKSPACE_ID}@onelake.dfs.fabric.microsoft.com/{FRAUD_LH_ID}/Files"
 SILVER_PATH = f"{TABLES_BASE}/silver_transactions_enriched"
 GOLD_PATH   = f"{TABLES_BASE}/gold_fraud_scores"
+MODEL_PATH  = f"{FILES_BASE}/models/rm_fraud_model"     # PipelineModel saved by rm_fraud_03_train
 
-MODEL_NAME  = "rm_fraud_model"
+MODEL_VERSION  = "file-v1"
 FLAG_THRESHOLD = 0.5
 
 # METADATA ********************
@@ -36,14 +38,13 @@ FLAG_THRESHOLD = 0.5
 # CELL ********************
 
 import time
-import mlflow
+from pyspark.ml import PipelineModel
 from pyspark.sql import functions as F
 from pyspark.ml.functions import vector_to_array
 
-model_uri = f"models:/{MODEL_NAME}/latest"
-model = mlflow.spark.load_model(model_uri)
-model_version = mlflow.tracking.MlflowClient().get_latest_versions(MODEL_NAME)[-1].version
-print(f"Loaded {model_uri} (version {model_version})")
+model = PipelineModel.load(MODEL_PATH)
+model_version = MODEL_VERSION
+print(f"Loaded PipelineModel from {MODEL_PATH} (version {model_version})")
 
 silver = spark.read.format("delta").load(SILVER_PATH)
 
