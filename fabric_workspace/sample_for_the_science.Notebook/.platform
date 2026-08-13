@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "sample_for_the_science",
+    "description": "Sample notebook - Monte Carlo pi estimation demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a1b2c3d4-1234-4abc-9def-000000000001"
+  }
+}
